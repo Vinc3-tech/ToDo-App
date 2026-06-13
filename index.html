@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do app</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="cont-data">
+        <span id="data"></span>
+    </div>
+
+    <div id="cont-progress">
+        <h1>Progresso:</h1>
+        <div id="barra-progresso"><div id="progresso"></div></div>
+        <h2 id="conteggio-task">0 / 0 task done</h2>
+    </div>
+
+    <div id="form-task">
+        <form action="" method="get">
+            <label for="task">Inserisci la task: </label>
+            <input type="text" name="task" id="task">
+            <button type="button" onclick="getTask()">Add task</button>
+        </form>
+    </div>
+
+    <div id="cont-task">
+        <h1>My task</h1>
+        <ul id="lista-task">
+            <!--lista task-->
+        </ul>
+    </div>
+
+    <script>
+
+        //aggiungi la data di oggi
+        document.addEventListener("DOMContentLoaded", () => {
+            document.getElementById('data').textContent = getDate();
+        });
+
+        //completamento e rimozione di una task
+        document.getElementById('lista-task').addEventListener("click", (e) => {
+            if(e.target.classList.contains('checkbox')) {
+                UpdateProgress();
+            }
+            if(e.target.classList.contains('BtnDeleteTask')) {
+                DeleteTask(e.target);
+            }
+        })
+
+        function getDate() {
+            const oggi = new Date();
+            const anno = String(oggi.getFullYear());
+            const mese = String(oggi.getMonth() + 1);
+            const giorno = String(oggi.getDate());
+            const data = `${giorno}/${mese}/${anno}`;
+
+            return data;
+        }
+
+        function getTask(){
+            let task = document.getElementById("task").value;
+
+            if(task.trim() === "") return;
+            
+            //task
+            let li = document.createElement("li");
+            li.className = 'task';
+            li.textContent = task;
+            //checkbox
+            let checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+            checkbox.className = "checkbox";
+            //btn elimina task
+            let btn_deleteTask = document.createElement("button");
+            btn_deleteTask.textContent = 'X';
+            btn_deleteTask.className = 'BtnDeleteTask';
+            
+            li.appendChild(checkbox);
+            li.appendChild(btn_deleteTask);
+            document.getElementById("lista-task").appendChild(li);
+            
+            document.getElementById("task").value = "";
+            UpdateTask();
+        }
+
+        function UpdateTask(){
+            let totalTask = document.querySelectorAll(".task").length;
+            document.getElementById("conteggio-task").textContent = `0/${totalTask} task completed`;
+        }
+
+        function UpdateProgress(){
+            let TaskCompleted = 0;
+            let totalTask = document.querySelectorAll(".task").length;
+            document.querySelectorAll(".checkbox").forEach((el) => {
+                if (el.checked){
+                    TaskCompleted++;
+                }
+            });
+            document.getElementById("conteggio-task").textContent = `${TaskCompleted}/${totalTask} task completed`;
+        }
+
+        function DeleteTask(btn) {
+            btn.parentElement.remove();
+            UpdateProgress();
+        }
+
+    </script>
+    
+</body>
+</html>
