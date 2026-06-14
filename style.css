@@ -19,3 +19,68 @@
   --radius: 14px;
   --transition: 0.2s ease;
 }
+
+html, body{
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background-color: var(--background);
+    color: var(--text-primary);
+}
+
+#app{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 8px;
+    width: 70%;
+    height: 70%;
+    text-align: center;
+    justify-content: center;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+#app > *{
+    background-color: var(--surface);
+    padding: 50px;
+    border-radius: var(--radius);
+    border: 2px solid var(--border);
+}
+#cont-data{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+#cont-progress {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    grid-column: span 2 / span 2;
+}
+#form-task {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    grid-column: span 3 / span 3;
+    grid-row-start: 2;
+    text-align: left;
+}
+#cont-task {
+    grid-column: span 3 / span 3;
+    grid-row-start: 3;
+}
+
+#barra-progresso{
+    width: 80%;
+    height: 30px;
+    border-radius: var(--radius);
+    background-color: var(--background);
+}
+#progresso{
+    height: 30px;
+    border-radius: var(--radius);
+}

@@ -9,29 +9,33 @@
 </head>
 <body>
 
-    <div class="cont-data">
-        <span id="data"></span>
-    </div>
+    <div id="app">
 
-    <div id="cont-progress">
-        <h1>Progresso:</h1>
-        <div id="barra-progresso"><div id="progresso"></div></div>
-        <h2 id="conteggio-task">0 / 0 task done</h2>
-    </div>
+        <div id="cont-data">
+            <span id="data"></span>
+        </div>
 
-    <div id="form-task">
-        <form action="" method="get">
-            <label for="task">Inserisci la task: </label>
-            <input type="text" name="task" id="task">
-            <button type="button" onclick="getTask()">Add task</button>
-        </form>
-    </div>
+        <div id="cont-progress">
+            <h1>Progresso:</h1>
+            <div id="barra-progresso"><div id="progresso"></div></div>
+            <h2 id="conteggio-task">0 / 0 task done</h2>
+        </div>
 
-    <div id="cont-task">
-        <h1>My task</h1>
-        <ul id="lista-task">
-            <!--lista task-->
-        </ul>
+        <div id="form-task">
+            <form action="" method="get">
+                <label for="task">Inserisci la task: </label><br>
+                <input type="text" name="task" id="task">
+                <button type="button" onclick="getTask()">Add task</button>
+            </form>
+        </div>
+
+        <div id="cont-task">
+            <h1>My task</h1>
+            <ul id="lista-task">
+                <!--lista task-->
+            </ul>
+        </div>
+
     </div>
 
     <script>
@@ -90,6 +94,7 @@
         function UpdateTask(){
             let totalTask = document.querySelectorAll(".task").length;
             document.getElementById("conteggio-task").textContent = `0/${totalTask} task completed`;
+            UpdateProgress();
         }
 
         function UpdateProgress(){
@@ -101,6 +106,14 @@
                 }
             });
             document.getElementById("conteggio-task").textContent = `${TaskCompleted}/${totalTask} task completed`;
+
+            //update barra progresso
+            const barraProgresso = document.getElementById("progresso");
+            const percentuale = totalTask === 0 ? 0 : (TaskCompleted / totalTask * 100);
+            barraProgresso.style.width = `${percentuale}%`;
+            
+            //colore barra
+            barraProgresso.style.backgroundColor = percentuale < 33 ? 'var(--error)' : (percentuale > 66 ? 'var(--success)' : 'var(--warning)');
         }
 
         function DeleteTask(btn) {
