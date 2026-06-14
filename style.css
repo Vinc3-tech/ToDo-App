@@ -31,10 +31,9 @@ html, body{
 #app{
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: repeat(3, 1fr);
+    grid-template-rows: repeat(3, auto);
     gap: 8px;
     width: 70%;
-    height: 70%;
     text-align: center;
     justify-content: center;
     position: absolute;
@@ -48,11 +47,13 @@ html, body{
     padding: 50px;
     border-radius: var(--radius);
     border: 2px solid var(--border);
+    box-shadow: var(--shadow);
 }
 #cont-data{
     display: flex;
     align-items: center;
     justify-content: center;
+    font-size: 2.6rem;
 }
 #cont-progress {
     display: flex;
@@ -83,4 +84,68 @@ html, body{
 #progresso{
     height: 30px;
     border-radius: var(--radius);
+}
+
+#btnTask{
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    border-radius: var(--radius);
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 1rem;
+}
+#btnTask:hover{
+    background-color: var(--primary-hover);
+}
+#inputTask{
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+}
+#labelTask{
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    margin: 5px;
+}
+
+ul#lista-task{
+    list-style-type: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0;
+}
+li.task {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+}
+.checkbox{
+    flex-shrink: 0;
+}
+.checkbox:checked{
+    background-color: var(--primary);
+}
+.BtnDeleteTask {
+    margin-left: auto;
+    transition: all 300ms;
+    border: none;
+    cursor: pointer;
+}
+.BtnDeleteTask:hover {
+    background-color: var(--error);
+    color: var(--background);
+}
+.checkbox, .BtnDeleteTask {
+    width: 30px;
+    height: 30px;
+}
+
+.completed{
+    text-decoration: line-through;
+    font-style: italic;
 }

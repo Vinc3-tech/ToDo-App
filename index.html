@@ -1,31 +1,36 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="it">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>To-Do app</title>
 
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="font.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
 </head>
 <body>
 
-    <div id="app">
+    <div id="app" class="primary-font">
 
         <div id="cont-data">
-            <span id="data"></span>
+            <span id="data" class="secondary-font"></span>
         </div>
 
         <div id="cont-progress">
             <h1>Progresso:</h1>
             <div id="barra-progresso"><div id="progresso"></div></div>
-            <h2 id="conteggio-task">0 / 0 task done</h2>
+            <h2 id="conteggio-task" class="secondary-font-italic">0 / 0 task done</h2>
         </div>
 
         <div id="form-task">
-            <form action="" method="get">
-                <label for="task">Inserisci la task: </label><br>
-                <input type="text" name="task" id="task">
-                <button type="button" onclick="getTask()">Add task</button>
+            <form action="" method="post">
+                <label id="labelTask" for="task">Inserisci la task: </label><br>
+                <input type="text" name="task" id="inputTask" placeholder="Es: Compiti,..">
+                <button id="btnTask" type="button" onclick="getTask()">Add task</button>
             </form>
         </div>
 
@@ -57,37 +62,51 @@
 
         function getDate() {
             const oggi = new Date();
+            giorniSettimana = ['Domenica', 'Lunedi', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato'];
+
+            const NumgiornoSettimana = oggi.getDay();
+            const NomegiornoSettimana = giorniSettimana[NumgiornoSettimana];
+
             const anno = String(oggi.getFullYear());
             const mese = String(oggi.getMonth() + 1);
             const giorno = String(oggi.getDate());
-            const data = `${giorno}/${mese}/${anno}`;
+
+            const data = `${NomegiornoSettimana} - ${giorno}/${mese}/${anno}`;
 
             return data;
         }
 
         function getTask(){
-            let task = document.getElementById("task").value;
+            let task = document.getElementById("inputTask").value;
 
             if(task.trim() === "") return;
             
             //task
             let li = document.createElement("li");
             li.className = 'task';
-            li.textContent = task;
+            li.style.borderBottom = '1px solid var(--border)';
+            
             //checkbox
             let checkbox = document.createElement("input");
             checkbox.type = "checkbox";
             checkbox.className = "checkbox";
+            
+            //testo task
+            let textSpan = document.createElement("span");
+            textSpan.textContent = task;
+            textSpan.className = 'textSpan';
+            
             //btn elimina task
             let btn_deleteTask = document.createElement("button");
             btn_deleteTask.textContent = 'X';
             btn_deleteTask.className = 'BtnDeleteTask';
             
             li.appendChild(checkbox);
+            li.appendChild(textSpan);
             li.appendChild(btn_deleteTask);
             document.getElementById("lista-task").appendChild(li);
             
-            document.getElementById("task").value = "";
+            document.getElementById("inputTask").value = "";
             UpdateTask();
         }
 
@@ -100,15 +119,28 @@
         function UpdateProgress(){
             let TaskCompleted = 0;
             let totalTask = document.querySelectorAll(".task").length;
+            
             document.querySelectorAll(".checkbox").forEach((el) => {
+                const textSpan = el.parentElement.querySelector('.textSpan');
                 if (el.checked){
                     TaskCompleted++;
+                    el.parentElement.style.borderLeft = '5px solid var(--success)';
+                    if (textSpan) {
+                        textSpan.classList.add('completed');
+                    }
+                }
+                else{
+                    el.parentElement.style.borderLeft = 'none';
+                    if (textSpan) {
+                        textSpan.classList.remove('completed');
+                    }
                 }
             });
             document.getElementById("conteggio-task").textContent = `${TaskCompleted}/${totalTask} task completed`;
 
             //update barra progresso
             const barraProgresso = document.getElementById("progresso");
+            barraProgresso.style.transition = 'all 1s ease-in-out'
             const percentuale = totalTask === 0 ? 0 : (TaskCompleted / totalTask * 100);
             barraProgresso.style.width = `${percentuale}%`;
             
